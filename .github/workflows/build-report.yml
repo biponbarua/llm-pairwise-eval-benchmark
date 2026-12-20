@@ -1,0 +1,32 @@
+name: Build dataset and report
+
+on:
+  push:
+    paths:
+      - "build_dataset.py"
+      - "analyze.py"
+      - ".github/workflows/build-report.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build dataset
+        run: python build_dataset.py
+      - name: Check data and write reports
+        run: python analyze.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/evaluations.jsonl REPORT.md ITEMS.md
+          git diff --cached --quiet || git commit -m "Update dataset and reports"
+          git push
