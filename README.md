@@ -20,7 +20,8 @@ Full numbers and charts: **[REPORT.md](REPORT.md)**
 | [GUIDELINES.md](GUIDELINES.md) | Scoring rubric, preference strength and failure tags |
 | [ITEMS.md](ITEMS.md) | All 30 comparisons in readable form |
 | [REPORT.md](REPORT.md) | Findings, tables and charts |
-| [data/evaluations.jsonl](data/evaluations.jsonl) | The dataset, one JSON object per line |
+| [build_dataset.py](build_dataset.py) | All 30 items: prompts, responses, scores, tags and rationales |
+| [data/evaluations.jsonl](data/evaluations.jsonl) | The dataset, one JSON object per line (built from `build_dataset.py`) |
 | [analyze.py](analyze.py) | Runs consistency checks and writes the report |
 
 ## Example item
@@ -46,8 +47,11 @@ Full numbers and charts: **[REPORT.md](REPORT.md)**
 Requires Python 3, no extra packages.
 
 ```bash
-python analyze.py   # checks the data, writes REPORT.md and ITEMS.md
+python build_dataset.py   # writes data/evaluations.jsonl
+python analyze.py         # checks the data, writes REPORT.md and ITEMS.md
 ```
+
+A GitHub Actions workflow runs both steps automatically on every change, so the data file and reports always match the item definitions.
 
 ## Method notes
 
